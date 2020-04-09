@@ -16,7 +16,7 @@ app.use(express.json({ extended: false, limit: "5mb" }));
 
 // Define Routes
 app.use("/api/auth", require("./routes/auth"));
-app.use("/api/scraping", require("./routes/scraping"));
+//app.use("/api/scraping", require("./routes/scraping"));
 
 // Serve static assets in production
 if (process.env.NODE_ENV === "production") {
