@@ -8,3 +8,6 @@ export const LOGIN_SUCCESS = "LOGIN_SUCCESS";
 export const LOGIN_FAIL = "LOGIN_FAIL";
 export const LOGOUT = "LOGOUT";
 export const CLEAR_ERRORS = "CLEAR_ERRORS";
+export const SCRAPING_URL = "SCRAPING_URL";
+export const SCRAPING_FAIL = "SCRAPING_FAIL";
+export const SCRAPING_TEXT = "SCRAPING_TEXT";
