@@ -53,7 +53,7 @@ Navbar.propTypes = {
 };
 
 Navbar.defaultProps = {
-  title: "Contact Keeper",
+  title: "Words Cloud UDG",
   icon: "fas fa-id-card-alt",
 };
 

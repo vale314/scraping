@@ -8,11 +8,21 @@ import {
   SCRAPING_URL,
   CLEAR_ERRORS,
   SCRAPING_TEXT,
+  SCRAPING_RESET,
+  SCRAPING_SAVE_WORDS,
+  SCRAPING_DATA_NEW,
+  SCRAPING_SAVE_DATAM,
+  SCRAPING_SAVE_WORDSCLOUD,
+  SCRAPING_LOAD,
 } from "../types";
 
 const ScrapingState = (props) => {
   const initialState = {
     data: [],
+    dataM: [],
+    arr: [],
+    cloudWords: [],
+    load: false,
     text: "",
     err: "",
   };
@@ -31,6 +41,11 @@ const ScrapingState = (props) => {
       setAuthToken(localStorage.token);
     }
 
+    dispatch({
+      type: SCRAPING_LOAD,
+      payload: true,
+    });
+
     try {
       const res = await axios.post("/api/scraping", formData, config);
 
@@ -43,6 +58,15 @@ const ScrapingState = (props) => {
         }
       }, []);
 
+      dispatch({
+        type: SCRAPING_LOAD,
+        payload: false,
+      });
+
+      dispatch({
+        type: SCRAPING_SAVE_DATAM,
+        payload: res.data.data,
+      });
       dispatch({
         type: SCRAPING_URL,
         payload: filteredArr,
@@ -59,14 +83,65 @@ const ScrapingState = (props) => {
   // Clear Errors
   const clearErrors = () => dispatch({ type: CLEAR_ERRORS });
 
+  //Reset Fields All
+  const resetFieldsAll = () => dispatch({ type: SCRAPING_RESET });
+
+  //word return data
+  const contains = (arr, search) => {
+    var flag = true;
+    for (let i = 0; i < search.length; i++) {
+      if (!arr.includes(search[i])) {
+        flag = false;
+      }
+    }
+    return flag;
+  };
+
+  //Generate CLOUD WORDS
+  const generateCloudWords = (datas) => {
+    var arr = [];
+    var result = [];
+
+    const { data, dataM } = state;
+
+    data.map((it) => {
+      if (contains(it.token, datas)) {
+        arr.push(it);
+      }
+    });
+
+    arr.map((it) => {
+      if (dataM.filter((x) => x.word === it.word).length > 0) {
+        result.push({
+          value: dataM.filter((x) => x.word === it.word).length,
+          text: it.word,
+        });
+      }
+    });
+
+    dispatch({ type: SCRAPING_SAVE_WORDS, payload: arr });
+
+    dispatch({ type: SCRAPING_SAVE_WORDSCLOUD, payload: result });
+  };
+
+  const updateDataFields = (arr) => {
+    dispatch({ type: SCRAPING_DATA_NEW, payload: arr });
+  };
+
   return (
     <ScrapingContext.Provider
       value={{
         data: state.data,
         error: state.err,
         text: state.text,
+        dataM: state.dataM,
+        cloudWords: state.cloudWords,
+        load: state.load,
         sendUrl,
         clearErrors,
+        resetFieldsAll,
+        generateCloudWords,
+        updateDataFields,
       }}
     >
       {props.children}

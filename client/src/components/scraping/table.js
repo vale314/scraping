@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import MaterialTable from "material-table";
+import ScrapingContext from "../../context/scraping/scrapingContext";
 
-export default function MaterialTableDemo({ data }) {
+export default function MaterialTableDemo() {
   const [state, setState] = useState({
     columns: [
       { title: "Word", field: "word" },
@@ -10,22 +11,19 @@ export default function MaterialTableDemo({ data }) {
     data: [],
   });
 
-  useEffect(() => {
-    if (data.length > 0) {
-      setState((prevState) => {
-        return { ...prevState, data: data };
-      });
-    }
-  }, [data]);
+  const scrapingContext = useContext(ScrapingContext);
+  const { data, updateDataFields } = scrapingContext;
 
-  //useEffect(() => {
-  //  console.log(state);
-  //}, [state]);
+  useEffect(() => {
+    setState((prevState) => {
+      return { ...prevState, data: data };
+    });
+  }, [data]);
 
   return (
     <React.StrictMode>
       <MaterialTable
-        title="Editable Example"
+        title="Words Find In Text"
         columns={state.columns}
         data={state.data}
         editable={{
@@ -36,9 +34,10 @@ export default function MaterialTableDemo({ data }) {
                 setState((prevState) => {
                   const data = [...prevState.data];
                   data.push(newData);
+                  updateDataFields(data);
                   return { ...prevState, data };
                 });
-              }, 600);
+              }, 100);
             }),
           onRowUpdate: (newData, oldData) =>
             new Promise((resolve) => {
@@ -51,10 +50,11 @@ export default function MaterialTableDemo({ data }) {
                       newData.token = newData.token.split(",");
                     }
                     data[data.indexOf(oldData)] = newData;
+                    updateDataFields(data);
                     return { ...prevState, data };
                   });
                 }
-              }, 600);
+              }, 100);
             }),
           onRowDelete: (oldData) =>
             new Promise((resolve) => {
@@ -63,9 +63,10 @@ export default function MaterialTableDemo({ data }) {
                 setState((prevState) => {
                   const data = [...prevState.data];
                   data.splice(data.indexOf(oldData), 1);
+                  updateDataFields(data);
                   return { ...prevState, data };
                 });
-              }, 600);
+              }, 100);
             }),
         }}
       />
