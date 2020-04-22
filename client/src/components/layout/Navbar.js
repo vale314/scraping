@@ -53,7 +53,7 @@ Navbar.propTypes = {
 };
 
 Navbar.defaultProps = {
-  title: "Words Cloud UDG",
+  title: "Words Cloud JS",
   icon: "fas fa-id-card-alt",
 };
 
