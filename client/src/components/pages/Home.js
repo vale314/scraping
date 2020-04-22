@@ -23,7 +23,7 @@ const Home = () => {
   const { sendUrl, text, cloudWords, load } = scrapingContext;
 
   useEffect(() => {
-    //authContext.loadUser();
+    authContext.loadUser();
     //eslint-disable-next-line
   }, []);
 
