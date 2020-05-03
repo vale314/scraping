@@ -20,7 +20,7 @@ const Home = () => {
   const alertContext = useContext(AlertContext);
 
   const { setAlert } = alertContext;
-  const { sendUrl, text, cloudWords, load } = scrapingContext;
+  const { sendUrl, text, cloudWords, load, sendUrlIA } = scrapingContext;
 
   useEffect(() => {
     authContext.loadUser();
@@ -49,20 +49,29 @@ const Home = () => {
 
   const [user, setUser] = useState({
     url: "",
+    IA: "IA",
   });
 
-  const { url } = user;
+  const { url, IA } = user;
 
   const onChange = (e) => setUser({ ...user, [e.target.name]: e.target.value });
 
-  const onSubmit = (e) => {
+  const onSubmit = (e, p) => {
     e.preventDefault();
     if (url === "") {
       setAlert("Please fill in all fields", "danger");
     } else {
-      sendUrl({
-        site: url,
-      });
+      if (p === "IA") {
+        setUser({ ...user, IA: "IA" });
+        sendUrlIA({
+          site: url,
+        });
+      } else {
+        setUser({ ...user, IA: "WIA" });
+        sendUrl({
+          site: url,
+        });
+      }
     }
   };
 
@@ -72,7 +81,11 @@ const Home = () => {
         <h1>
           Ingrese URL <span className="text-primary">URL</span>
         </h1>
-        <form noValidate onSubmit={onSubmit} style={{ marginBottom: "1rem" }}>
+        <form
+          noValidate
+          onSubmit={(e) => onSubmit(e, "")}
+          style={{ marginBottom: "1rem" }}
+        >
           <TextField
             id="standard-basic"
             label="URL"
@@ -90,9 +103,19 @@ const Home = () => {
           variant="contained"
           color="primary"
           disabled={load}
-          onClick={onSubmit}
+          onClick={(e) => onSubmit(e, "")}
         >
           Enviar
+        </Button>
+
+        <Button
+          variant="contained"
+          color="primary"
+          disabled={load}
+          onClick={(e) => onSubmit(e, "IA")}
+          style={{ background: "red" }}
+        >
+          Enviar Con IA
         </Button>
       </FormGroup>
       <div>
@@ -102,7 +125,7 @@ const Home = () => {
         <Text text={text} />
       </div>
       <div style={{ marginBottom: ".5rem" }}>
-        <Search />
+        <Search IA={IA} />
       </div>
       {cloudWords.length === 0 ? (
         <div> </div>

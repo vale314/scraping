@@ -18,7 +18,7 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-export default function Search() {
+export default function Search({ IA }) {
   const classes = useStyles();
   const initialState = {
     adjetivo: false,
@@ -28,7 +28,42 @@ export default function Search() {
     verbo: false,
     pronombre: false,
     persona: false,
+    PRON: false,
+    VERB: false,
+    ADP: false,
+    CONJ: false,
+    NOUN: false,
+    DET: false,
+    ADJ: false,
+    X: false,
+    NUM: false,
+    CONJ: false,
+    ADV: false,
   };
+
+  const WIA = [
+    "adjetivo",
+    "adverbio",
+    "preposicion",
+    "sustantivo",
+    "verbo",
+    "pronombre",
+    "persona",
+  ];
+
+  const WHIA = [
+    "PRON",
+    "VERB",
+    "ADP",
+    "NOUN",
+    "DET",
+    "ADJ",
+    "X",
+    "NUM",
+    "CONJ",
+    "ADV",
+  ];
+
   const [state, setState] = useState(initialState);
 
   const scrapingContext = useContext(ScrapingContext);
@@ -46,6 +81,16 @@ export default function Search() {
     verbo,
     pronombre,
     persona,
+    PRON,
+    VERB,
+    ADP,
+    NOUN,
+    DET,
+    ADJ,
+    X,
+    NUM,
+    CONJ,
+    ADV,
   } = state;
 
   const error =
@@ -86,72 +131,31 @@ export default function Search() {
       >
         <FormLabel component="legend">Pick One Or Empty To Show All</FormLabel>
         <FormGroup row>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={adjetivo}
-                onChange={handleChange}
-                name="adjetivo"
-              />
-            }
-            label="adjetivo"
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={adverbio}
-                onChange={handleChange}
-                name="adverbio"
-              />
-            }
-            label="Adverbio"
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={preposicion}
-                onChange={handleChange}
-                name="preposicion"
-              />
-            }
-            label="Preposicion"
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={sustantivo}
-                onChange={handleChange}
-                name="sustantivo"
-              />
-            }
-            label="Sustantivo"
-          />
-          <FormControlLabel
-            control={
-              <Checkbox checked={verbo} onChange={handleChange} name="verbo" />
-            }
-            label="Verbo"
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={pronombre}
-                onChange={handleChange}
-                name="pronombre"
-              />
-            }
-            label="Pronombre"
-          />
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={persona}
-                onChange={handleChange}
-                name="persona"
-              />
-            }
-            label="Persona"
-          />
+          {IA === "IA"
+            ? WHIA.map((one) => (
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={state[one]}
+                      onChange={handleChange}
+                      name={one}
+                    />
+                  }
+                  label={one}
+                />
+              ))
+            : WIA.map((one) => (
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={state[one]}
+                      onChange={handleChange}
+                      name={one}
+                    />
+                  }
+                  label={one}
+                />
+              ))}
         </FormGroup>
       </FormControl>
       <Button variant="contained" onClick={() => onClick("reset")}>

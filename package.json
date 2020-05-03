@@ -12,6 +12,9 @@
     "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix client && npm run build --prefix client"
   },
   "dependencies": {
+    "@google-cloud/automl": "^2.0.0",
+    "@google-cloud/language": "^4.0.0",
+    "@google-cloud/storage": "^4.7.0",
     "bcryptjs": "^2.4.3",
     "cheerio": "^1.0.0-rc.3",
     "client": "0.0.1",
@@ -21,12 +24,14 @@
     "express-validator": "^6.3.1",
     "he": "^1.2.0",
     "jsonwebtoken": "^8.5.1",
+    "mathjs": "^6.6.4",
     "mongoose": "^5.8.10",
     "multiprocessing": "^1.2.0",
     "npx": "^10.2.1",
     "paralleljs": "^0.2.1",
     "request": "^2.88.2",
-    "utf8": "^3.0.0"
+    "utf8": "^3.0.0",
+    "yargs": "^15.3.1"
   },
   "devDependencies": {
     "concurrently": "^5.1.0",

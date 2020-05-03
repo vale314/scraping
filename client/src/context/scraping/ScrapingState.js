@@ -80,6 +80,57 @@ const ScrapingState = (props) => {
     }
   };
 
+  // Load User
+  const sendUrlIA = async (formData) => {
+    const config = {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    };
+
+    if (localStorage.token) {
+      setAuthToken(localStorage.token);
+    }
+
+    dispatch({
+      type: SCRAPING_LOAD,
+      payload: true,
+    });
+
+    try {
+      const res = await axios.post("/api/scraping/ia", formData, config);
+
+      const filteredArr = res.data.data.reduce((acc, current) => {
+        const x = acc.find((item) => item.word === current.word);
+        if (!x) {
+          return acc.concat([current]);
+        } else {
+          return acc;
+        }
+      }, []);
+
+      dispatch({
+        type: SCRAPING_LOAD,
+        payload: false,
+      });
+
+      dispatch({
+        type: SCRAPING_SAVE_DATAM,
+        payload: res.data.data,
+      });
+      dispatch({
+        type: SCRAPING_URL,
+        payload: filteredArr,
+      });
+      dispatch({
+        type: SCRAPING_TEXT,
+        payload: res.data.text,
+      });
+    } catch (err) {
+      dispatch({ type: SCRAPING_FAIL });
+    }
+  };
+
   // Clear Errors
   const clearErrors = () => dispatch({ type: CLEAR_ERRORS });
 
@@ -142,6 +193,7 @@ const ScrapingState = (props) => {
         resetFieldsAll,
         generateCloudWords,
         updateDataFields,
+        sendUrlIA,
       }}
     >
       {props.children}
