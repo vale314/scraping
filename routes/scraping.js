@@ -3,6 +3,7 @@ const cheeiro = require("cheerio");
 const express = require("express");
 const fs = require("fs");
 const he = require("he");
+const path = require("path");
 const spanishDb = require("../modules/spanish");
 
 const auth = require("../middleware/auth");
@@ -72,7 +73,7 @@ router.post("/ia", auth, async (req, res) => {
       // Instantiates a client
       const client = new language.LanguageServiceClient({
         projectId: "hypnotic-surfer-275100",
-        keyFilename: "../scraping/config/keyFile.json",
+        keyFilename: path.resolve("config", "KeyFile.json"),
       });
 
       var decodedStripedHtml = he.decode(t);
