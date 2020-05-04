@@ -73,7 +73,7 @@ router.post("/ia", auth, async (req, res) => {
       // Instantiates a client
       const client = new language.LanguageServiceClient({
         projectId: "hypnotic-surfer-275100",
-        keyFilename: path.join(__dirname, "config", "KeyFile.json"),
+        keyFilename: path.resolve(__dirname, "config", "KeyFile.json"),
       });
 
       var decodedStripedHtml = he.decode(t);
