@@ -14,7 +14,7 @@
   "dependencies": {
     "@google-cloud/automl": "^2.0.0",
     "@google-cloud/language": "^4.0.0",
-    "@google-cloud/storage": "^4.7.0",
+    "@google-cloud/storage": "^9.1.0",
     "bcryptjs": "^2.4.3",
     "cheerio": "^1.0.0-rc.3",
     "client": "0.0.1",
